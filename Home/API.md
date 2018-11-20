@@ -1,11 +1,11 @@
 - [1. 前后端数据交互接口设计](#1-%E5%89%8D%E5%90%8E%E7%AB%AF%E6%95%B0%E6%8D%AE%E4%BA%A4%E4%BA%92%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1)
-- [1. 返回数据格式说明(详细格式与简略格式)](#1-%E8%BF%94%E5%9B%9E%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F%E8%AF%B4%E6%98%8E%E8%AF%A6%E7%BB%86%E6%A0%BC%E5%BC%8F%E4%B8%8E%E7%AE%80%E7%95%A5%E6%A0%BC%E5%BC%8F)
 - [2. 具体接口](#2-%E5%85%B7%E4%BD%93%E6%8E%A5%E5%8F%A3)
   - [已完成](#%E5%B7%B2%E5%AE%8C%E6%88%90)
     - [POST /auth/login: 登录](#post-authlogin-%E7%99%BB%E5%BD%95)
     - [POST /auth/register: 注册](#post-authregister-%E6%B3%A8%E5%86%8C)
     - [POST /auth/logout: 登出](#post-authlogout-%E7%99%BB%E5%87%BA)
     - [POST /auth/info: 获取用户信息](#post-authinfo-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E4%BF%A1%E6%81%AF)
+    - [POST /auth/validate: 验证邮箱](#post-authvalidate-%E9%AA%8C%E8%AF%81%E9%82%AE%E7%AE%B1)
     - [GET /api/contests: 返回所有比赛](#get-apicontests-%E8%BF%94%E5%9B%9E%E6%89%80%E6%9C%89%E6%AF%94%E8%B5%9B)
     - [POST /api/contests: 创建一个比赛](#post-apicontests-%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B)
     - [GET /api/contests/<id\>: 获取一个比赛的详情](#get-apicontestsid-%E8%8E%B7%E5%8F%96%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E7%9A%84%E8%AF%A6%E6%83%85)
@@ -52,11 +52,6 @@
 其中 `code === 0` 表示请求正常, 此时 `data` 里面保存的是返回的数据. `code !== 0` 表示请求有误, 具体的错误消息在 `error` 中.
 
 **下面的描述中, 只需要描述 `data` 域的结构**
-
-# 1. 返回数据格式说明(详细格式与简略格式)
-
-`notice` 和 `contest` 的返回格式有简略格式和具体格式两种, 具体格式中, `notice`会有公告详情(key 为 content ), `contest` 会有比赛细节(key 为 detail).
-其他具体的域见 models 中的 `to_dict` 定义
 
 # 2. 具体接口
 
@@ -146,7 +141,27 @@
 }
 ```
 
-### GET  /api/contests: 返回所有比赛
+---
+
+### POST /auth/validate: 验证邮箱
+
+权限要求: 无
+
+传入参数:
+
+```js
+{
+  token: str;
+}
+```
+
+返回数据: 无
+
+验证邮箱的网页链接会是 `http://{SITE_URL}/#/validate/{token}` 形式, 前端需要把 `token` 部分作为 POST 参数发送给后端
+
+---
+
+### GET /api/contests: 返回所有比赛
 
 权限要求: 无
 
@@ -183,11 +198,11 @@
         name: str,
         startTime: str,
         endTime: str,
-        stage: int,
+        stage: int
       }
-    ],
+    ]
   }
-]
+];
 ```
 
 ---
@@ -257,11 +272,12 @@
   ],
   detail: str,
   userRelated: {
-    // 这个字段中存放和用户相关的信息
-    upvoteStatus: 1(upvoted), -1(downvoted), 0(not voted)
+    upvoteStatus: int
   }
 }
 ```
+
+`upvoteStatus` 的可能取值有 1 (已赞) -1 (已踩) 0 (未评)
 
 ---
 
@@ -273,7 +289,7 @@
 
 ```javascript
 {
-  stage: int
+  stage: int;
 }
 ```
 
@@ -291,7 +307,7 @@
 
 ```javascript
 {
-  enrollForm: json
+  enrollForm: json;
 }
 ```
 
@@ -337,7 +353,7 @@
     rank: str,
     stage: int
   }
-]
+];
 ```
 
 ---
@@ -398,17 +414,17 @@
           name: str,
           startTime: str,
           endTime: str,
-          stage: int,
+          stage: int
         }
-      ],
-    },
+      ]
+    }
   }
-]
+];
 ```
 
 ---
 
-### GET  /api/users/created: 获取用户创建的比赛
+### GET /api/users/created: 获取用户创建的比赛
 
 权限要求: 已登录
 
@@ -431,7 +447,7 @@
         name: str,
         startTime: str,
         endTime: str,
-        stage: int,
+        stage: int
       }
     ],
     enrollUrl: str,
@@ -441,7 +457,7 @@
     downvote: int,
     publisher: str
   }
-]
+];
 ```
 
 ---
@@ -585,8 +601,8 @@
       reviewed: bool,
       rating: int,
       url: str,
-      extension: str, // 文件扩展名,
-      msg: str // 评语
+      extension: str,
+      msg: str
     }
   ]
 }
@@ -609,14 +625,15 @@
       rating: int,
       msg: str
     }
-  ]
+  ];
 }
 ```
+
 返回参数: 无
 
 ---
 
-### GET  /api/contests/<id\>/taskstat: 返回批改统计信息
+### GET /api/contests/<id\>/taskstat: 返回批改统计信息
 
 权限要求: 已登陆
 
@@ -624,7 +641,7 @@
 
 ```js
 {
-  stage: int
+  stage: int;
 }
 ```
 
@@ -636,13 +653,13 @@
   reviewedTasks: int,
   qualifiedGroups: int,
   submittedGroups: int,
-  isAssigned: boolean //是否之前一键分配过
+  isAssigned: bool
 }
 ```
 
 ---
 
-### GET  /api/contests/<id\>/reviewer: 返回某比赛的所有评委
+### GET /api/contests/<id\>/reviewer: 返回某比赛的所有评委
 
 权限要求: 是那场比赛的主办方
 
@@ -655,13 +672,14 @@
   {
     username: str,
     email: str,
-    school: str,
+    school: str
   }
-]
+];
 ```
+
 ---
 
-### POST  /api/contests/<id\>/reviewer: 为比赛添加评委
+### POST /api/contests/<id\>/reviewer: 为比赛添加评委
 
 权限要求: 是那场比赛的主办方
 
@@ -669,7 +687,7 @@
 
 ```js
 {
-  username: [str]
+  username: [str];
 }
 ```
 
@@ -687,7 +705,7 @@
 
 ```js
 {
-  stage: int
+  stage: int;
 }
 ```
 
@@ -695,7 +713,7 @@
 
 ```js
 {
-  criterion: str
+  criterion: str;
 }
 ```
 
@@ -728,7 +746,7 @@
 
 ```js
 {
-  stage: int
+  stage: int;
 }
 ```
 
@@ -739,10 +757,10 @@
   {
     username: str,
     email: str,
-    assigned: int, // 被分配的作品数
-    completed: int, // 评委批改的作品数
+    assigned: int,
+    completed: int
   }
-]
+];
 ```
 
 ### GET /api/contests/<id\>/submission_all: 获得某阶段所有提交
@@ -763,19 +781,19 @@
 [
   {
     teamName: str,
-    name: str, // 作品名
-    downloadUrl: str, // 下载地址
-    score: float, // 平均分
+    name: str,
+    downloadUrl: str,
+    score: float,
     judges: [
       {
         username: str,
         hasReviewed: bool,
         score: float,
-        msg: str // 评分
+        msg: str
       }
     ]
   }
-]
+];
 ```
 
 ---
@@ -789,12 +807,12 @@
 ```js
 {
   stage: int,
-  serious: boolean, // 是否需要应用到数据库
-  maxconn: int, // 每个作品最多几个选手评
+  serious: bool,
+  maxconn: int,
   judges: [
     {
       username: str,
-      assign: int, // 最多被分配的任务数
+      assign: int,
     }
   ]
 }
@@ -807,11 +825,11 @@
   judges: [
     {
       username: str,
-      assign: int, // 实际被分配的任务数
+      assign: int,
     }
   ],
-  groupNotFull: int, // 没有评满的队伍数
-  groupZero: int // 没有人评的队伍数
+  groupNotFull: int,
+  groupZero: int,
 }
 ```
 
@@ -929,6 +947,7 @@
 权限要求: 已登录
 
 传入参数:
+
 ```js
 {
   upvote: int,

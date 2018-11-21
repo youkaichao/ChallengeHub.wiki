@@ -36,6 +36,7 @@
     - [DELETE /api/contests/<contest-id\>/notices/<notice-id\>: 删除比赛公告](#delete-apicontestscontest-idnoticesnotice-id-%E5%88%A0%E9%99%A4%E6%AF%94%E8%B5%9B%E5%85%AC%E5%91%8A)
     - [POST /api/contests/<contest-id\>/vote/: 给比赛点赞](#post-apicontestscontest-idvote-%E7%BB%99%E6%AF%94%E8%B5%9B%E7%82%B9%E8%B5%9E)
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
+    - [站内信部分](#%E7%AB%99%E5%86%85%E4%BF%A1%E9%83%A8%E5%88%86)
 
 # 1. 前后端数据交互接口设计
 
@@ -168,7 +169,7 @@ REQUESTED
   code: 0(on validation successful) or non-zero(on validation failed)
   error: ''(on validation successful) or '{reason}' (on validation failed)
   data: {
-    // same with when login successful
+    // nothing
   }
 }
 ```
@@ -983,3 +984,55 @@ REQUESTED
 ---
 
 ## 未完成
+
+### GET /api/user/messages/unread
+
+获得所有未读的消息，根据会话得到用户
+
+```json
+[
+    {
+        id: int,
+        sender: str,
+        content: str / object,
+        sendTime: str,
+        type: str
+    }
+]
+```
+
+---
+
+### GET /api/user/messages/read
+
+获得所有已读的消息
+
+```json
+[
+    {
+        id: int,
+        sender: str,
+        content: str / object,
+        sendTime: str,
+        type: str
+    }
+]
+```
+
+`type` 可取值：
+
+- `letter` 私信，此时 `content` 为正文的字符串
+
+- `system` 系统生成的消息，此时 `content` 为正文的字符串
+
+- `invitation` 一条尚未处理的邀请信息，此时 `content` 为一个 json 对象，组成为
+
+  ```json
+  {
+      leaderName: str,
+      groupName: str,
+      contestName: str
+  }
+  ```
+
+  当这条消息被处理后，系统从收件箱中删除这条消息。当消息过期后，也删除。

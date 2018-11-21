@@ -168,7 +168,7 @@ REQUESTED
   code: 0(on validation successful) or non-zero(on validation failed)
   error: ''(on validation successful) or '{reason}' (on validation failed)
   data: {
-    // same with when login successful
+    // nothing
   }
 }
 ```

@@ -162,6 +162,8 @@
 REQUESTED
 
 返回数据
+
+```javascript
 {
   code: 0(on validation successful) or non-zero(on validation failed)
   error: ''(on validation successful) or '{reason}' (on validation failed)
@@ -169,6 +171,7 @@ REQUESTED
     // same with when login successful
   }
 }
+```
 
 ---
 

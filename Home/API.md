@@ -168,6 +168,7 @@ REQUESTED
   data: {
     // same with when login successful
   }
+}
 
 ---
 

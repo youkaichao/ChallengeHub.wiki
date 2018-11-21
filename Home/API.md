@@ -159,6 +159,16 @@
 
 验证邮箱的网页链接会是 `http://{SITE_URL}/#/validate/{token}` 形式, 前端需要把 `token` 部分作为 POST 参数发送给后端
 
+REQUESTED
+
+返回数据
+{
+  code: 0(on validation successful) or non-zero(on validation failed)
+  error: ''(on validation successful) or '{reason}' (on validation failed)
+  data: {
+    // same with when login successful
+  }
+
 ---
 
 ### GET /api/contests: 返回所有比赛

@@ -1141,3 +1141,18 @@ REQUESTED
 ```
 
 注意：不论接受还是拒绝，系统应该给组长发一条消息。
+
+---
+
+### POST /api/contests/<contest_id\>/groups/<team-id\>/removeinvitation: 撤销一条邀请
+
+权限要求：是该组组长
+
+传入参数：
+
+```js
+{
+    username: str, // 要取消邀请的人的用户名
+}
+```
+

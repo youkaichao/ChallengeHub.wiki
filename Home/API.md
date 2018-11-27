@@ -983,3 +983,95 @@ REQUESTED
 ---
 
 ## 未完成
+
+
+### GET /api/users: 获得平台上所有用户
+
+传入参数:
+
+```js
+{
+    prefix: str? // 用户名的前缀
+}
+```
+
+返回数据：
+
+```js
+[
+    {
+    	username: str, // 用户名
+    }
+]
+```
+
+---
+
+### GET /api/contests/<contest-id\>/groups :获得一个比赛某些队伍的信息
+
+传入参数：
+
+```js
+{
+    username: str, // 作为组长或者组员的界面
+    teamId: int, // 如果这两个参数都没有，返回所有队伍
+}
+```
+
+返回数据：
+
+```js
+[
+	{
+        teamId: int, // 如果这个username没有关联一个team，返回-1
+        teamName: str,
+        leader: str,
+        members: [str],
+        invitees: [str],
+        locked: boolean
+    }
+]
+```
+
+### POST /api/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员
+
+权限要求：是组长，而且队伍没有锁
+
+转入参数：
+
+```js
+{
+    username: str, // 要邀请的人
+}
+```
+---
+
+### POST /api/contests/<contest-id\>/groups/<team-id\>/quit: 退出一个队伍
+
+权限要求：用户是队伍的一员，而且队伍没有上锁。
+
+注意：如果组长离队，某个组员会被选为组长。所有人离队后，队伍会被解散。
+
+返回数据：无。
+
+---
+
+### POST /api/contests/<contest-id\>/groups/<team-id\>/lock: 锁定一个队伍
+
+权限要求：是组长
+
+---
+
+### POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复一个邀请
+
+权限要求：在邀请列表里面
+
+传入参数：
+
+```js
+{
+    accept: boolean // 是否接受邀请
+}
+```
+
+注意：不论接受还是拒绝，系统应该给组长发一条消息。

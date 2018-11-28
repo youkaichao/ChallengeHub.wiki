@@ -38,17 +38,9 @@
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
     - [GET /api/users/messages/unread](#get-apiusersmessagesunread)
     - [GET /api/users/messages/read](#get-apiusersmessagesread)
-    - [PUT /api/user/messages/read&id=\<message_id\>](#put-apiusermessagesreadidmessageid)
-    - [DELETE /api/user/messages/read&id=\<message_id\>](#delete-apiusermessagesreadidmessageid)
-    - [POST /api/user/messages](#post-apiusermessages)
-    - [GET /api/users/messages/unread_count](#get-apiusersmessagesunreadcount)
-    - [GET /api/users: 获得平台上所有用户](#get-apiusers-%E8%8E%B7%E5%BE%97%E5%B9%B3%E5%8F%B0%E4%B8%8A%E6%89%80%E6%9C%89%E7%94%A8%E6%88%B7)
-    - [GET /api/contests/<contest-id\>/groups :获得一个比赛某些队伍的信息](#get-apicontestscontest-idgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员](#post-apicontestscontest-idgroupsteam-idinvitenew-%E9%82%80%E8%AF%B7%E6%96%B0%E7%BB%84%E5%91%98)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/quit: 退出一个队伍](#post-apicontestscontest-idgroupsteam-idquit-%E9%80%80%E5%87%BA%E4%B8%80%E4%B8%AA%E9%98%9F%E4%BC%8D)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/lock: 锁定一个队伍](#post-apicontestscontest-idgroupsteam-idlock-%E9%94%81%E5%AE%9A%E4%B8%80%E4%B8%AA%E9%98%9F%E4%BC%8D)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复一个邀请](#post-apicontestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E4%B8%80%E4%B8%AA%E9%82%80%E8%AF%B7)
-    - [POST /api/contests/<contest_id\>/groups/<team-id\>/removeinvitation: 撤销一条邀请](#post-apicontestscontestidgroupsteam-idremoveinvitation-%E6%92%A4%E9%94%80%E4%B8%80%E6%9D%A1%E9%82%80%E8%AF%B7)
+    - [PUT /api/user/messages/read?id=\<message_id\>：已读转未读](#put-apiusermessagesreadidmessageid%E5%B7%B2%E8%AF%BB%E8%BD%AC%E6%9C%AA%E8%AF%BB)
+    - [DELETE /api/user/messages/read?id=\<message_id\>：未读转删除](#delete-apiusermessagesreadidmessageid%E6%9C%AA%E8%AF%BB%E8%BD%AC%E5%88%A0%E9%99%A4)
+    - [POST /api/user/messages：发送私信](#post-apiusermessages%E5%8F%91%E9%80%81%E7%A7%81%E4%BF%A1)
 
 # 1. 前后端数据交互接口设计
 
@@ -1054,19 +1046,19 @@ REQUESTED
 
 ---
 
-### PUT /api/user/messages/read&id=\<message_id\>
+### PUT /api/user/messages/read?id=\<message_id\>：已读转未读
 
 将一个消息从未读转换到已读
 
 ---
 
-### DELETE /api/user/messages/read&id=\<message_id\>
+### DELETE /api/user/messages/read?id=\<message_id\>：未读转删除
 
 将一个消息从已读转换到删除
 
 ---
 
-### POST /api/user/messages
+### POST /api/user/messages：发送私信
 
 发送一条私信，附带参数为
 
@@ -1075,11 +1067,10 @@ REQUESTED
  	peer: str // 发给谁
     content: str
 }
-```
-
+`
 ---
 
-### GET /api/users/messages/unread_count
+### GET /api/users/messages/unread_count：获得未读技术
 
 获得未读计数
 

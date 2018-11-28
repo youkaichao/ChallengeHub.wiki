@@ -38,9 +38,9 @@
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
     - [GET /api/users/messages/unread](#get-apiusersmessagesunread)
     - [GET /api/users/messages/read](#get-apiusersmessagesread)
-    - [PUT /api/user/messages/read?id=\<message_id\>：已读转未读](#put-apiusermessagesreadidmessageid%E5%B7%B2%E8%AF%BB%E8%BD%AC%E6%9C%AA%E8%AF%BB)
-    - [DELETE /api/user/messages/read?id=\<message_id\>：未读转删除](#delete-apiusermessagesreadidmessageid%E6%9C%AA%E8%AF%BB%E8%BD%AC%E5%88%A0%E9%99%A4)
-    - [POST /api/user/messages：发送私信](#post-apiusermessages%E5%8F%91%E9%80%81%E7%A7%81%E4%BF%A1)
+    - [PUT /api/users/messages/read?id=\<message_id\>：已读转未读](#put-apiusermessagesreadidmessageid%E5%B7%B2%E8%AF%BB%E8%BD%AC%E6%9C%AA%E8%AF%BB)
+    - [DELETE /api/users/messages/read?id=\<message_id\>：未读转删除](#delete-apiusermessagesreadidmessageid%E6%9C%AA%E8%AF%BB%E8%BD%AC%E5%88%A0%E9%99%A4)
+    - [POST /api/users/messages：发送私信](#post-apiusermessages%E5%8F%91%E9%80%81%E7%A7%81%E4%BF%A1)
 
 # 1. 前后端数据交互接口设计
 
@@ -1046,19 +1046,19 @@ REQUESTED
 
 ---
 
-### PUT /api/user/messages/read?id=\<message_id\>：已读转未读
+### PUT /api/users/messages/read?id=\<message_id\>：已读转未读
 
 将一个消息从未读转换到已读
 
 ---
 
-### DELETE /api/user/messages/read?id=\<message_id\>：未读转删除
+### DELETE /api/users/messages/read?id=\<message_id\>：未读转删除
 
 将一个消息从已读转换到删除
 
 ---
 
-### POST /api/user/messages：发送私信
+### POST /api/users/messages：发送私信
 
 发送一条私信，附带参数为
 

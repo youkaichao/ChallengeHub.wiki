@@ -1041,7 +1041,8 @@ REQUESTED
       groupName: str,
       contestName: str,
       groupId: str,
-      contestId: str
+      contestId: str,
+      status: 'accepted' | 'rejected' | 'pending' | 'outdated'
   }
   ```
 

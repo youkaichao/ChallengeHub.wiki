@@ -1039,7 +1039,9 @@ REQUESTED
   {
       leaderName: str,
       groupName: str,
-      contestName: str
+      contestName: str,
+      groupId: str,
+      contestId: str
   }
   ```
 

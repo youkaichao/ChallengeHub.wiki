@@ -36,15 +36,19 @@
     - [DELETE /api/contests/<contest-id\>/notices/<notice-id\>: 删除比赛公告](#delete-apicontestscontest-idnoticesnotice-id-%E5%88%A0%E9%99%A4%E6%AF%94%E8%B5%9B%E5%85%AC%E5%91%8A)
     - [POST /api/contests/<contest-id\>/vote/: 给比赛点赞](#post-apicontestscontest-idvote-%E7%BB%99%E6%AF%94%E8%B5%9B%E7%82%B9%E8%B5%9E)
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
-    - [GET /api/users: 获得平台上所有用户](#get-apiusers-%E8%8E%B7%E5%BE%97%E5%B9%B3%E5%8F%B0%E4%B8%8A%E6%89%80%E6%9C%89%E7%94%A8%E6%88%B7)
-    - [GET /api/users/messages/read](#get-apiusersmessagesread)
     - [GET /api/users/messages/unread](#get-apiusersmessagesunread)
+    - [GET /api/users/messages/read](#get-apiusersmessagesread)
+    - [PUT /api/user/messages/read&id=\<message_id\>](#put-apiusermessagesreadidmessageid)
+    - [DELETE /api/user/messages/read&id=\<message_id\>](#delete-apiusermessagesreadidmessageid)
+    - [POST /api/user/messages](#post-apiusermessages)
+    - [GET /api/users/messages/unread_count](#get-apiusersmessagesunreadcount)
+    - [GET /api/users: 获得平台上所有用户](#get-apiusers-%E8%8E%B7%E5%BE%97%E5%B9%B3%E5%8F%B0%E4%B8%8A%E6%89%80%E6%9C%89%E7%94%A8%E6%88%B7)
     - [GET /api/contests/<contest-id\>/groups :获得一个比赛某些队伍的信息](#get-apicontestscontest-idgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
     - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员](#post-apicontestscontest-idgroupsteam-idinvitenew-%E9%82%80%E8%AF%B7%E6%96%B0%E7%BB%84%E5%91%98)
     - [POST /api/contests/<contest-id\>/groups/<team-id\>/quit: 退出一个队伍](#post-apicontestscontest-idgroupsteam-idquit-%E9%80%80%E5%87%BA%E4%B8%80%E4%B8%AA%E9%98%9F%E4%BC%8D)
     - [POST /api/contests/<contest-id\>/groups/<team-id\>/lock: 锁定一个队伍](#post-apicontestscontest-idgroupsteam-idlock-%E9%94%81%E5%AE%9A%E4%B8%80%E4%B8%AA%E9%98%9F%E4%BC%8D)
     - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复一个邀请](#post-apicontestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E4%B8%80%E4%B8%AA%E9%82%80%E8%AF%B7)
-- [注意：不论接受还是拒绝，系统应该给组长发一条消息。](#%E6%B3%A8%E6%84%8F%E4%B8%8D%E8%AE%BA%E6%8E%A5%E5%8F%97%E8%BF%98%E6%98%AF%E6%8B%92%E7%BB%9D%E7%B3%BB%E7%BB%9F%E5%BA%94%E8%AF%A5%E7%BB%99%E7%BB%84%E9%95%BF%E5%8F%91%E4%B8%80%E6%9D%A1%E6%B6%88%E6%81%AF)
+    - [POST /api/contests/<contest_id\>/groups/<team-id\>/removeinvitation: 撤销一条邀请](#post-apicontestscontestidgroupsteam-idremoveinvitation-%E6%92%A4%E9%94%80%E4%B8%80%E6%9D%A1%E9%82%80%E8%AF%B7)
 
 # 1. 前后端数据交互接口设计
 
@@ -1047,6 +1051,39 @@ REQUESTED
   ```
 
   当这条消息被处理后，系统从收件箱中删除这条消息。当消息过期后，也删除。
+
+---
+
+### PUT /api/user/messages/read&id=\<message_id\>
+
+将一个消息从未读转换到已读
+
+---
+
+### DELETE /api/user/messages/read&id=\<message_id\>
+
+将一个消息从已读转换到删除
+
+---
+
+### POST /api/user/messages
+
+发送一条私信，附带参数为
+
+```plain
+{
+ 	peer: str // 发给谁
+    content: str
+}
+```
+
+---
+
+### GET /api/users/messages/unread_count
+
+获得未读计数
+
+返回 `{ count: int}`。
 
 ---
 

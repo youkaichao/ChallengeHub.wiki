@@ -1067,7 +1067,7 @@ REQUESTED
  	peer: str // 发给谁
     content: str
 }
-`
+```
 ---
 
 ### GET /api/users/messages/unread_count：获得未读技术

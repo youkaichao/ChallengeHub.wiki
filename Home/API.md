@@ -14,6 +14,7 @@
     - [POST /api/contests/<id\>/enroll: 报名比赛](#post-apicontestsidenroll-%E6%8A%A5%E5%90%8D%E6%AF%94%E8%B5%9B)
     - [GET /api/contests/<id\>/groups: 获得一个比赛所有队伍的信息](#get-apicontestsidgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%89%80%E6%9C%89%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
     - [POST /api/contests/<id\>/groups: 修改一个比赛某些队伍的阶段](#post-apicontestsidgroups-%E4%BF%AE%E6%94%B9%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E9%98%B6%E6%AE%B5)
+    - [GET /api/users: 获得平台上所有用户](#get-apiusers-%E8%8E%B7%E5%BE%97%E5%B9%B3%E5%8F%B0%E4%B8%8A%E6%89%80%E6%9C%89%E7%94%A8%E6%88%B7)
     - [GET /api/users/enrolled: 获取用户参加的所有比赛](#get-apiusersenrolled-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E5%8F%82%E5%8A%A0%E7%9A%84%E6%89%80%E6%9C%89%E6%AF%94%E8%B5%9B)
     - [GET /api/users/created: 获取用户创建的比赛](#get-apiuserscreated-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E5%88%9B%E5%BB%BA%E7%9A%84%E6%AF%94%E8%B5%9B)
     - [GET /api/users/judged: 获取用户评审的比赛](#get-apiusersjudged-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E8%AF%84%E5%AE%A1%E7%9A%84%E6%AF%94%E8%B5%9B)
@@ -35,22 +36,18 @@
     - [PUT /api/contests/<contest-id\>/notices/<notice-id\>: 修改比赛公告](#put-apicontestscontest-idnoticesnotice-id-%E4%BF%AE%E6%94%B9%E6%AF%94%E8%B5%9B%E5%85%AC%E5%91%8A)
     - [DELETE /api/contests/<contest-id\>/notices/<notice-id\>: 删除比赛公告](#delete-apicontestscontest-idnoticesnotice-id-%E5%88%A0%E9%99%A4%E6%AF%94%E8%B5%9B%E5%85%AC%E5%91%8A)
     - [POST /api/contests/<contest-id\>/vote/: 给比赛点赞](#post-apicontestscontest-idvote-%E7%BB%99%E6%AF%94%E8%B5%9B%E7%82%B9%E8%B5%9E)
+    - [GET /apiv2/messages: 获得所有未读/已读消息](#get-apiv2messages-%E8%8E%B7%E5%BE%97%E6%89%80%E6%9C%89%E6%9C%AA%E8%AF%BB%E5%B7%B2%E8%AF%BB%E6%B6%88%E6%81%AF)
+    - [PUT /apiv2/messages: 将消息设为已读](#put-apiv2messages-%E5%B0%86%E6%B6%88%E6%81%AF%E8%AE%BE%E4%B8%BA%E5%B7%B2%E8%AF%BB)
+    - [DELETE /apiv2/messages: 删除消息](#delete-apiv2messages-%E5%88%A0%E9%99%A4%E6%B6%88%E6%81%AF)
+    - [POST /apiv2/messages: 发送消息](#post-apiv2messages-%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF)
+    - [GET /apiv2/messages/unread_count：获得未读消息数](#get-apiv2messagesunreadcount%E8%8E%B7%E5%BE%97%E6%9C%AA%E8%AF%BB%E6%B6%88%E6%81%AF%E6%95%B0)
+    - [GET /apiv2/contests/<contest-id\>/groups: 获得一个比赛某些队伍的信息](#get-apiv2contestscontest-idgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
+    - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员](#post-apiv2contestscontest-idgroupsteam-idinvitenew-%E9%82%80%E8%AF%B7%E6%96%B0%E7%BB%84%E5%91%98)
+    - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/quit: 退出队伍](#post-apiv2contestscontest-idgroupsteam-idquit-%E9%80%80%E5%87%BA%E9%98%9F%E4%BC%8D)
+    - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/lock: 锁定队伍](#post-apiv2contestscontest-idgroupsteam-idlock-%E9%94%81%E5%AE%9A%E9%98%9F%E4%BC%8D)
+    - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请](#post-apicontestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
+    - [POST /apiv2/contests/<contest_id\>/groups/<team-id\>/cancel: 撤销邀请](#post-apiv2contestscontestidgroupsteam-idcancel-%E6%92%A4%E9%94%80%E9%82%80%E8%AF%B7)
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
-    - [GET /api/users/messages/unread](#get-apiusersmessagesunread)
-    - [GET /api/users/messages/read](#get-apiusersmessagesread)
-    - [PUT /api/users/messages/read?id=\<message_id\>：已读转未读](#put-apiusersmessagesreadidmessageid%E5%B7%B2%E8%AF%BB%E8%BD%AC%E6%9C%AA%E8%AF%BB)
-    - [DELETE /api/users/messages/read?id=\<message_id\>：未读转删除](#delete-apiusersmessagesreadidmessageid%E6%9C%AA%E8%AF%BB%E8%BD%AC%E5%88%A0%E9%99%A4)
-    - [POST /api/users/messages：发送私信](#post-apiusersmessages%E5%8F%91%E9%80%81%E7%A7%81%E4%BF%A1)
-    - [GET /api/users/messages/unread_count：获得未读技术](#get-apiusersmessagesunreadcount%E8%8E%B7%E5%BE%97%E6%9C%AA%E8%AF%BB%E6%8A%80%E6%9C%AF)
-    - [GET /api/users: 获得平台上所有用户](#get-apiusers-%E8%8E%B7%E5%BE%97%E5%B9%B3%E5%8F%B0%E4%B8%8A%E6%89%80%E6%9C%89%E7%94%A8%E6%88%B7)
-    - [GET /api/contests/<contest-id\>/groups :获得一个比赛某些队伍的信息](#get-apicontestscontest-idgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员](#post-apicontestscontest-idgroupsteam-idinvitenew-%E9%82%80%E8%AF%B7%E6%96%B0%E7%BB%84%E5%91%98)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/quit: 退出一个队伍](#post-apicontestscontest-idgroupsteam-idquit-%E9%80%80%E5%87%BA%E4%B8%80%E4%B8%AA%E9%98%9F%E4%BC%8D)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/lock: 锁定一个队伍](#post-apicontestscontest-idgroupsteam-idlock-%E9%94%81%E5%AE%9A%E4%B8%80%E4%B8%AA%E9%98%9F%E4%BC%8D)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复一个邀请](#post-apicontestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E4%B8%80%E4%B8%AA%E9%82%80%E8%AF%B7)
-    - [POST /api/contests/<contest_id\>/groups/<team-id\>/removeinvitation: 撤销一条邀请](#post-apicontestscontestidgroupsteam-idremoveinvitation-%E6%92%A4%E9%94%80%E4%B8%80%E6%9D%A1%E9%82%80%E8%AF%B7)
-
-
 # 1. 前后端数据交互接口设计
 
 后端返回的是 json 对象, 格式为:
@@ -400,6 +397,30 @@ REQUESTED
 ```
 
 返回数据: 无
+
+---
+
+### GET /api/users: 获得平台上所有用户
+
+权限要求: 已登录
+
+传入参数:
+
+```js
+{
+  prefix: str?
+}
+```
+
+返回数据：
+
+```js
+[
+  {
+    username: str
+  }
+];
+```
 
 ---
 
@@ -996,29 +1017,19 @@ REQUESTED
 
 ---
 
-## 未完成
+### GET /apiv2/messages: 获得所有未读/已读消息
 
-### GET /api/users/messages/unread
+权限要求: 已登录
 
-获得所有未读的消息，根据会话得到用户
+传入参数:
 
 ```js
-[
-  {
-    id: int,
-    sender: str,
-    content: str / object,
-    sendTime: str,
-    type: str
-  }
-];
+{
+  isRead: bool,
+}
 ```
 
----
-
-### GET /api/users/messages/read
-
-获得所有已读的消息
+返回数据:
 
 ```js
 [
@@ -1027,172 +1038,210 @@ REQUESTED
     sender: str,
     content: str / object,
     sendTime: str,
-    type: str
+    type: int
   }
 ];
 ```
 
 `type` 可取值：
 
-- `letter` 私信，此时 `content` 为正文的字符串
+- `letter` 私信, 此时 `content` 为正文的字符串
 
-- `system` 系统生成的消息，此时 `content` 为正文的字符串
+- `system` 系统生成的消息, 此时 `content` 为正文的字符串
 
-- `invitation` 一条尚未处理的邀请信息，此时 `content` 为一个 json 对象，组成为
+- `invitation` 一条尚未处理的邀请信息, 此时 `content` 为一个 json 对象, 组成为
 
-  ```
-  {
-      leaderName: str,
-      groupName: str,
-      contestName: str,
-      groupId: str,
-      contestId: str,
-      status: 'accepted' | 'rejected' | 'pending' | 'outdated'
-  }
-  ```
-
-  当这条消息被处理后，系统从收件箱中删除这条消息。当消息过期后，也删除。
-
----
-
-### PUT /api/users/messages/read?id=\<message_id\>：已读转未读
-
-将一个消息从未读转换到已读
-
----
-
-### DELETE /api/users/messages/read?id=\<message_id\>：未读转删除
-
-将一个消息从已读转换到删除
-
----
-
-### POST /api/users/messages：发送私信
-
-发送一条私信，附带参数为
-
-```plain
+```js
 {
- 	peer: str // 发给谁
-    content: str
+  leaderName: str,
+  groupName: str,
+  contestName: str,
+  groupId: str,
+  contestId: str,
+  status: int,
 }
 ```
+
+`status` 的有如下的可能取值:
+
+```js
+{
+  DEFAULT: 0,
+  ACCEPTED: 1,
+  REJECTED: 2,
+  CANCELLED: 3
+}
+```
+
 ---
 
-### GET /api/users/messages/unread_count：获得未读技术
+### PUT /apiv2/messages: 将消息设为已读
 
-获得未读计数
-
-返回 `{ count: int}`。
-
----
-
-### GET /api/users: 获得平台上所有用户
+权限要求: 已登录, 消息接收方
 
 传入参数:
 
 ```js
 {
-    prefix: str? // 用户名的前缀
+  id: int,
+  type: str
 }
 ```
 
-返回数据：
+返回数据: 无
+
+---
+
+### DELETE /apiv2/messages: 删除消息
+
+权限要求: 已登录, 消息接收方
+
+传入参数:
+
+```js
+{
+  id: int,
+  type: str
+}
+```
+
+返回数据: 无
+
+---
+
+### POST /apiv2/messages: 发送消息
+
+权限要求: 已登录
+
+传入参数:
+
+```js
+{
+  peer: str,
+  content: str
+}
+```
+
+返回数据: 无
+
+---
+
+### GET /apiv2/messages/unread_count：获得未读消息数
+
+权限要求: 已登录
+
+传入参数: 无
+
+返回数据:
+
+```js
+{
+  count: int;
+}
+```
+
+---
+
+### GET /apiv2/contests/<contest-id\>/groups: 获得一个比赛某些队伍的信息
+
+传入参数:
+
+```js
+{
+  username: str?,
+  teamId: int?,
+}
+```
+
+`username` 和 `teamId` 最多指定其一, 若都未指定则返回所有用户
+
+返回数据:
 
 ```js
 [
   {
-    username: str // 用户名
+    teamId: int,
+    teamName: str,
+    leader: str,
+    members: [str],
+    invitees: [str],
+    locked: bool
   }
 ];
 ```
 
 ---
 
+### POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员
 
-### GET /api/contests/<contest-id\>/groups :获得一个比赛某些队伍的信息
+权限要求: 是组长, 而且队伍没有锁
 
-传入参数：
-
-```js
-{
-    username: str, // 作为组长或者组员的界面
-    teamId: int, // 如果这两个参数都没有，返回所有队伍
-}
-```
-
-返回数据：
-
-```js
-[
-	{
-        teamId: int, // 如果这个username没有关联一个team，返回-1
-        teamName: str,
-        leader: str,
-        members: [str],
-        invitees: [str],
-        locked: boolean
-  }
-]
-```
-
----
-
-### POST /api/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员
-
-权限要求：是组长，而且队伍没有锁
-
-转入参数：
+转入参数:
 
 ```js
 {
-    username: str, // 要邀请的人
+  username: str,
 }
 ```
 
----
-
-### POST /api/contests/<contest-id\>/groups/<team-id\>/quit: 退出一个队伍
-
-权限要求：用户是队伍的一员，而且队伍没有上锁。
-
-注意：如果组长离队，某个组员会被选为组长。所有人离队后，队伍会被解散。
-
-返回数据：无。
+返回参数: 无
 
 ---
 
-### POST /api/contests/<contest-id\>/groups/<team-id\>/lock: 锁定一个队伍
+### POST /apiv2/contests/<contest-id\>/groups/<team-id\>/quit: 退出队伍
 
-权限要求：是组长
+权限要求: 用户是队伍的一员, 而且队伍没有上锁
+
+传入参数: 无
+
+返回数据: 无
+
+如果组长离队, 某个组员会被选为组长. 所有人离队后, 队伍会被解散
 
 ---
 
-### POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复一个邀请
+### POST /apiv2/contests/<contest-id\>/groups/<team-id\>/lock: 锁定队伍
 
-权限要求：在邀请列表里面
+权限要求: 队伍组长
 
-传入参数：
+传入参数: 无
+
+返回数据: 无
+
+---
+
+### POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请
+
+权限要求: 在邀请列表里面
+
+传入参数:
 
 ```js
 {
-  accept: boolean; // 是否接受邀请
+  accept: bool,
 }
 ```
 
-注意：不论接受还是拒绝，系统应该给组长发一条消息。
+返回数据: 无
+
+无论接受还是拒绝, 系统应该给组长发一条消息
 
 ---
 
-### POST /api/contests/<contest_id\>/groups/<team-id\>/removeinvitation: 撤销一条邀请
+### POST /apiv2/contests/<contest_id\>/groups/<team-id\>/cancel: 撤销邀请
 
-权限要求：是该组组长
+权限要求: 队伍组长
 
-传入参数：
+传入参数:
 
 ```js
 {
-    username: str, // 要取消邀请的人的用户名
+  username: str,
 }
 ```
 
+返回数据: 无
+
+---
+
+## 未完成

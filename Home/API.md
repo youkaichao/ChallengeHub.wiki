@@ -1025,10 +1025,10 @@ REQUESTED
 
 ```js
 {
-  isRead: str, // "false" 表示未读,"true"表示已读
+  isRead: int, // 0 表示未读,1表示已读
 }
 ```
-（前端可以不变，直接传bool，GET会把bool转成字符串）
+（前端直接传int，GET会把int转成字符串, 注意使用时调用一下``int()``）
 返回数据:
 
 ```js

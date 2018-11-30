@@ -1025,7 +1025,7 @@ REQUESTED
 
 ```js
 {
-  isRead: bool,
+  isRead: str, // "0" 表示未读,"1"表示已读
 }
 ```
 

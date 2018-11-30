@@ -353,7 +353,12 @@ REQUESTED
 }
 ```
 
-返回数据: 无
+返回数据: 
+```javascript
+{
+  id: int // group id
+}
+```
 
 ---
 

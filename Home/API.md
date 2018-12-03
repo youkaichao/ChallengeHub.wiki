@@ -45,7 +45,7 @@
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员](#post-apiv2contestscontest-idgroupsteam-idinvitenew-%E9%82%80%E8%AF%B7%E6%96%B0%E7%BB%84%E5%91%98)
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/quit: 退出队伍](#post-apiv2contestscontest-idgroupsteam-idquit-%E9%80%80%E5%87%BA%E9%98%9F%E4%BC%8D)
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/lock: 锁定队伍](#post-apiv2contestscontest-idgroupsteam-idlock-%E9%94%81%E5%AE%9A%E9%98%9F%E4%BC%8D)
-    - [POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请](#post-apicontestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
+    - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请](#post-apicontestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
     - [POST /apiv2/contests/<contest_id\>/groups/<team-id\>/cancel: 撤销邀请](#post-apiv2contestscontestidgroupsteam-idcancel-%E6%92%A4%E9%94%80%E9%82%80%E8%AF%B7)
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
 # 1. 前后端数据交互接口设计
@@ -1215,7 +1215,7 @@ REQUESTED
 
 ---
 
-### POST /api/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请
+### POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请
 
 权限要求: 在邀请列表里面
 

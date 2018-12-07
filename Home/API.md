@@ -38,7 +38,7 @@
     - [POST /api/contests/<contest-id\>/vote/: 给比赛点赞](#post-apicontestscontest-idvote-%E7%BB%99%E6%AF%94%E8%B5%9B%E7%82%B9%E8%B5%9E)
     - [GET /apiv2/messages: 获得所有未读/已读消息](#get-apiv2messages-%E8%8E%B7%E5%BE%97%E6%89%80%E6%9C%89%E6%9C%AA%E8%AF%BB%E5%B7%B2%E8%AF%BB%E6%B6%88%E6%81%AF)
     - [PUT /apiv2/messages: 将消息设为已读](#put-apiv2messages-%E5%B0%86%E6%B6%88%E6%81%AF%E8%AE%BE%E4%B8%BA%E5%B7%B2%E8%AF%BB)
-    - [DELETE /apiv2/messages: 删除消息](#delete-apiv2messages-%E5%88%A0%E9%99%A4%E6%B6%88%E6%81%AF)
+    - [POST /apiv2/messages/delete: 删除消息](#delete-apiv2messages-%E5%88%A0%E9%99%A4%E6%B6%88%E6%81%AF)
     - [POST /apiv2/messages: 发送消息](#post-apiv2messages-%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF)
     - [GET /apiv2/messages/unread_count：获得未读消息数](#get-apiv2messagesunreadcount%E8%8E%B7%E5%BE%97%E6%9C%AA%E8%AF%BB%E6%B6%88%E6%81%AF%E6%95%B0)
     - [GET /apiv2/contests/<contest-id\>/groups: 获得一个比赛某些队伍的信息](#get-apiv2contestscontest-idgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
@@ -1097,7 +1097,7 @@ REQUESTED
 
 ---
 
-### DELETE /apiv2/messages: 删除消息
+### POST /apiv2/messages/delete: 删除消息
 
 权限要求: 已登录, 消息接收方
 

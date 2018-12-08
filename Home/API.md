@@ -38,16 +38,20 @@
     - [POST /api/contests/<contest-id\>/vote/: 给比赛点赞](#post-apicontestscontest-idvote-%E7%BB%99%E6%AF%94%E8%B5%9B%E7%82%B9%E8%B5%9E)
     - [GET /apiv2/messages: 获得所有未读/已读消息](#get-apiv2messages-%E8%8E%B7%E5%BE%97%E6%89%80%E6%9C%89%E6%9C%AA%E8%AF%BB%E5%B7%B2%E8%AF%BB%E6%B6%88%E6%81%AF)
     - [PUT /apiv2/messages: 将消息设为已读](#put-apiv2messages-%E5%B0%86%E6%B6%88%E6%81%AF%E8%AE%BE%E4%B8%BA%E5%B7%B2%E8%AF%BB)
-    - [POST /apiv2/messages/delete: 删除消息](#delete-apiv2messages-%E5%88%A0%E9%99%A4%E6%B6%88%E6%81%AF)
+    - [POST /apiv2/messages/delete: 删除消息](#post-apiv2messagesdelete-%E5%88%A0%E9%99%A4%E6%B6%88%E6%81%AF)
     - [POST /apiv2/messages: 发送消息](#post-apiv2messages-%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF)
     - [GET /apiv2/messages/unread_count：获得未读消息数](#get-apiv2messagesunreadcount%E8%8E%B7%E5%BE%97%E6%9C%AA%E8%AF%BB%E6%B6%88%E6%81%AF%E6%95%B0)
     - [GET /apiv2/contests/<contest-id\>/groups: 获得一个比赛某些队伍的信息](#get-apiv2contestscontest-idgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitenew: 邀请新组员](#post-apiv2contestscontest-idgroupsteam-idinvitenew-%E9%82%80%E8%AF%B7%E6%96%B0%E7%BB%84%E5%91%98)
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/quit: 退出队伍](#post-apiv2contestscontest-idgroupsteam-idquit-%E9%80%80%E5%87%BA%E9%98%9F%E4%BC%8D)
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/lock: 锁定队伍](#post-apiv2contestscontest-idgroupsteam-idlock-%E9%94%81%E5%AE%9A%E9%98%9F%E4%BC%8D)
-    - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请](#post-apicontestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
+    - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请](#post-apiv2contestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
     - [POST /apiv2/contests/<contest_id\>/groups/<team-id\>/cancel: 撤销邀请](#post-apiv2contestscontestidgroupsteam-idcancel-%E6%92%A4%E9%94%80%E9%82%80%E8%AF%B7)
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
+    - [POST /auth/reset_password 修改密码](#post-authresetpassword-%E4%BF%AE%E6%94%B9%E5%AF%86%E7%A0%81)
+    - [GET /api/users/profile/\<username\> 查询用户详情](#get-apiusersprofileusername-%E6%9F%A5%E8%AF%A2%E7%94%A8%E6%88%B7%E8%AF%A6%E6%83%85)
+    - [POST /auth/info 修改个人信息](#post-authinfo-%E4%BF%AE%E6%94%B9%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF)
+
 # 1. 前后端数据交互接口设计
 
 后端返回的是 json 对象, 格式为:
@@ -353,7 +357,7 @@ REQUESTED
 }
 ```
 
-返回数据: 
+返回数据:
 ```javascript
 {
   id: int // group id
@@ -1250,3 +1254,35 @@ REQUESTED
 ---
 
 ## 未完成
+
+### POST /auth/reset_password 修改密码
+
+传入数据
+
+```js
+{
+    old: str,
+    new: str
+}
+```
+
+不返回额外数据
+
+### GET /api/users/profile/\<username\> 查询用户详情
+
+返回数据
+
+```js
+{
+    username: str,
+    email: str,
+    introduction: str,
+    school: str,
+    individual: int
+}
+```
+
+### POST /auth/info 修改个人信息
+
+见前面已实现的获取个人信息的接口。不同之处在于 POST 会带有数据，并且只会带有要修改的数据（例如只修改个人简介的话就只传 introduction）。
+

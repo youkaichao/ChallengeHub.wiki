@@ -50,6 +50,8 @@
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/lock: 锁定队伍](#post-apiv2contestscontest-idgroupsteam-idlock-%E9%94%81%E5%AE%9A%E9%98%9F%E4%BC%8D)
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请](#post-apiv2contestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
     - [POST /apiv2/contests/<contest_id\>/groups/<team-id\>/cancel: 撤销邀请](#post-apiv2contestscontestidgroupsteam-idcancel-%E6%92%A4%E9%94%80%E9%82%80%E8%AF%B7)
+    - [POST /apiv2/contests/<contest-id\>/reviewers/response: 评委回复邀请](#post-apiv2contestscontest-idreviewersresponse-%E8%AF%84%E5%A7%94%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
+    - [POST /apiv2/contests/<contest_id\>/reviewers/cancel: 主办方撤销邀请](#post-apiv2contestscontestidreviewerscancel-%E4%B8%BB%E5%8A%9E%E6%96%B9%E6%92%A4%E9%94%80%E9%82%80%E8%AF%B7)
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
 
 # 1. 前后端数据交互接口设计
@@ -293,6 +295,7 @@ ___
   groupSize: int,
   enrollStart: str,
   enrollEnd: str,
+  enrollForm: str,
   detail: str,
   procedure: [
     {
@@ -720,6 +723,7 @@ ___
       rating: int,
       url: str,
       extension: str,
+      groupName: str,
       msg: str
     }
   ]
@@ -812,6 +816,8 @@ ___
 返回数据:
 
 无
+
+评委并没有马上被添加，只是被邀请了。
 
 ---
 
@@ -1115,8 +1121,16 @@ ___
 `type` 可取值：
 
 - `letter` 私信, 此时 `content` 为正文的字符串
-
 - `system` 系统生成的消息, 此时 `content` 为正文的字符串
+- ``reviewer_invitation`` 一条针对评委的邀请信息, 此时 `content` 为一个 json 对象, 组成为
+
+```javascript
+{
+  contestName: str,
+  contestId: str,
+  status: int,
+}
+```
 
 - `invitation` 一条尚未处理的邀请信息, 此时 `content` 为一个 json 对象, 组成为
 
@@ -1300,6 +1314,40 @@ ___
 ### POST /apiv2/contests/<contest_id\>/groups/<team-id\>/cancel: 撤销邀请
 
 权限要求: 队伍组长
+
+传入参数:
+
+```js
+{
+  username: str,
+}
+```
+
+返回数据: 无
+
+___
+
+### POST /apiv2/contests/<contest-id\>/reviewers/response: 评委回复邀请
+
+权限要求: 在邀请列表里面
+
+传入参数:
+
+```js
+{
+  accept: bool,
+}
+```
+
+返回数据: 无
+
+无论接受还是拒绝, 系统应该给主办方发一条消息
+
+------
+
+### POST /apiv2/contests/<contest_id\>/reviewers/cancel: 主办方撤销邀请
+
+权限要求: 主办方
 
 传入参数:
 

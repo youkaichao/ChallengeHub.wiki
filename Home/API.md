@@ -4,8 +4,10 @@
     - [POST /auth/login: 登录](#post-authlogin-%E7%99%BB%E5%BD%95)
     - [POST /auth/register: 注册](#post-authregister-%E6%B3%A8%E5%86%8C)
     - [POST /auth/logout: 登出](#post-authlogout-%E7%99%BB%E5%87%BA)
-    - [POST /auth/info: 获取用户信息](#post-authinfo-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E4%BF%A1%E6%81%AF)
+    - [GET /auth/info: 获取用户信息](#get-authinfo-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E4%BF%A1%E6%81%AF)
+    - [POST /auth/info 修改个人信息](#post-authinfo-%E4%BF%AE%E6%94%B9%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF)
     - [POST /auth/validate: 验证邮箱](#post-authvalidate-%E9%AA%8C%E8%AF%81%E9%82%AE%E7%AE%B1)
+    - [POST /auth/reset_password 修改密码](#post-authresetpassword-%E4%BF%AE%E6%94%B9%E5%AF%86%E7%A0%81)
     - [GET /api/contests: 返回所有比赛](#get-apicontests-%E8%BF%94%E5%9B%9E%E6%89%80%E6%9C%89%E6%AF%94%E8%B5%9B)
     - [POST /api/contests: 创建一个比赛](#post-apicontests-%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B)
     - [GET /api/contests/<id\>: 获取一个比赛的详情](#get-apicontestsid-%E8%8E%B7%E5%8F%96%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E7%9A%84%E8%AF%A6%E6%83%85)
@@ -18,6 +20,7 @@
     - [GET /api/users/enrolled: 获取用户参加的所有比赛](#get-apiusersenrolled-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E5%8F%82%E5%8A%A0%E7%9A%84%E6%89%80%E6%9C%89%E6%AF%94%E8%B5%9B)
     - [GET /api/users/created: 获取用户创建的比赛](#get-apiuserscreated-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E5%88%9B%E5%BB%BA%E7%9A%84%E6%AF%94%E8%B5%9B)
     - [GET /api/users/judged: 获取用户评审的比赛](#get-apiusersjudged-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E8%AF%84%E5%AE%A1%E7%9A%84%E6%AF%94%E8%B5%9B)
+    - [GET /api/users/profile/\<username\> 查询用户详情](#get-apiusersprofileusername-%E6%9F%A5%E8%AF%A2%E7%94%A8%E6%88%B7%E8%AF%A6%E6%83%85)
     - [GET /api/contests/<id\>/submissions: 获得本队在比赛中某阶段的提交](#get-apicontestsidsubmissions-%E8%8E%B7%E5%BE%97%E6%9C%AC%E9%98%9F%E5%9C%A8%E6%AF%94%E8%B5%9B%E4%B8%AD%E6%9F%90%E9%98%B6%E6%AE%B5%E7%9A%84%E6%8F%90%E4%BA%A4)
     - [POST /api/contests/<id\>/submissions: 提交比赛作品](#post-apicontestsidsubmissions-%E6%8F%90%E4%BA%A4%E6%AF%94%E8%B5%9B%E4%BD%9C%E5%93%81)
     - [GET /api/judges/<id\>: 获得某比赛某阶段的评审信息](#get-apijudgesid-%E8%8E%B7%E5%BE%97%E6%9F%90%E6%AF%94%E8%B5%9B%E6%9F%90%E9%98%B6%E6%AE%B5%E7%9A%84%E8%AF%84%E5%AE%A1%E4%BF%A1%E6%81%AF)
@@ -48,9 +51,6 @@
     - [POST /apiv2/contests/<contest-id\>/groups/<team-id\>/invitation: 回复邀请](#post-apiv2contestscontest-idgroupsteam-idinvitation-%E5%9B%9E%E5%A4%8D%E9%82%80%E8%AF%B7)
     - [POST /apiv2/contests/<contest_id\>/groups/<team-id\>/cancel: 撤销邀请](#post-apiv2contestscontestidgroupsteam-idcancel-%E6%92%A4%E9%94%80%E9%82%80%E8%AF%B7)
   - [未完成](#%E6%9C%AA%E5%AE%8C%E6%88%90)
-    - [POST /auth/reset_password 修改密码](#post-authresetpassword-%E4%BF%AE%E6%94%B9%E5%AF%86%E7%A0%81)
-    - [GET /api/users/profile/\<username\> 查询用户详情](#get-apiusersprofileusername-%E6%9F%A5%E8%AF%A2%E7%94%A8%E6%88%B7%E8%AF%A6%E6%83%85)
-    - [POST /auth/info 修改个人信息](#post-authinfo-%E4%BF%AE%E6%94%B9%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF)
 
 # 1. 前后端数据交互接口设计
 
@@ -138,7 +138,7 @@
 
 ---
 
-### POST /auth/info: 获取用户信息
+### GET /auth/info: 获取用户信息
 
 权限要求: 已登录
 
@@ -157,6 +157,35 @@
 ```
 
 ---
+
+### POST /auth/info 修改个人信息
+
+权限要求: 已登录
+
+传入参数: 
+
+```javascript
+{
+  introduction：str?,
+  school:str?
+}
+```
+
+POST 会带有数据，并且**只会带有要修改的数据**（例如只修改个人简介的话就只传 introduction）
+
+返回数据:
+
+```javascript
+{
+  username: str,
+  email: str,
+  introduction: str,
+  school: str,
+  individual: int,
+}
+```
+
+___
 
 ### POST /auth/validate: 验证邮箱
 
@@ -187,6 +216,21 @@ REQUESTED
   }
 }
 ```
+
+___
+
+### POST /auth/reset_password 修改密码
+
+传入数据
+
+```js
+{
+    old: str,
+    new: str
+}
+```
+
+不返回额外数据
 
 ---
 
@@ -561,6 +605,22 @@ REQUESTED
 ```
 
 ---
+
+### GET /api/users/profile/\<username\> 查询用户详情
+
+返回数据
+
+```js
+{
+    username: str,
+    email: str,
+    introduction: str,
+    school: str,
+    individual: int
+}
+```
+
+___
 
 ### GET /api/contests/<id\>/submissions: 获得本队在比赛中某阶段的提交
 
@@ -1254,35 +1314,3 @@ REQUESTED
 ---
 
 ## 未完成
-
-### POST /auth/reset_password 修改密码
-
-传入数据
-
-```js
-{
-    old: str,
-    new: str
-}
-```
-
-不返回额外数据
-
-### GET /api/users/profile/\<username\> 查询用户详情
-
-返回数据
-
-```js
-{
-    username: str,
-    email: str,
-    introduction: str,
-    school: str,
-    individual: int
-}
-```
-
-### POST /auth/info 修改个人信息
-
-见前面已实现的获取个人信息的接口。不同之处在于 POST 会带有数据，并且只会带有要修改的数据（例如只修改个人简介的话就只传 introduction）。
-

@@ -16,6 +16,7 @@
     - [POST /api/contests/<id\>/enroll: 报名比赛](#post-apicontestsidenroll-%E6%8A%A5%E5%90%8D%E6%AF%94%E8%B5%9B)
     - [GET /api/contests/<id\>/groups: 获得一个比赛所有队伍的信息](#get-apicontestsidgroups-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%89%80%E6%9C%89%E9%98%9F%E4%BC%8D%E7%9A%84%E4%BF%A1%E6%81%AF)
     - [POST /api/contests/<id\>/groups: 修改一个比赛某些队伍的阶段](#post-apicontestsidgroups-%E4%BF%AE%E6%94%B9%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%9F%90%E4%BA%9B%E9%98%9F%E4%BC%8D%E7%9A%84%E9%98%B6%E6%AE%B5)
+    - [GET /api/contests/<id\>/groups_detail: 获得一个比赛所有队伍的填写表单](#get-apicontestsidgroupsdetail-%E8%8E%B7%E5%BE%97%E4%B8%80%E4%B8%AA%E6%AF%94%E8%B5%9B%E6%89%80%E6%9C%89%E9%98%9F%E4%BC%8D%E7%9A%84%E5%A1%AB%E5%86%99%E8%A1%A8%E5%8D%95)
     - [GET /api/users: 获得平台上所有用户](#get-apiusers-%E8%8E%B7%E5%BE%97%E5%B9%B3%E5%8F%B0%E4%B8%8A%E6%89%80%E6%9C%89%E7%94%A8%E6%88%B7)
     - [GET /api/users/enrolled: 获取用户参加的所有比赛](#get-apiusersenrolled-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E5%8F%82%E5%8A%A0%E7%9A%84%E6%89%80%E6%9C%89%E6%AF%94%E8%B5%9B)
     - [GET /api/users/created: 获取用户创建的比赛](#get-apiuserscreated-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E5%88%9B%E5%BB%BA%E7%9A%84%E6%AF%94%E8%B5%9B)
@@ -164,7 +165,7 @@
 
 权限要求: 已登录
 
-传入参数: 
+传入参数:
 
 ```javascript
 {
@@ -187,7 +188,7 @@ POST 会带有数据，并且**只会带有要修改的数据**（例如只修�
 }
 ```
 
-___
+---
 
 ### POST /auth/validate: 验证邮箱
 
@@ -219,7 +220,7 @@ REQUESTED
 }
 ```
 
-___
+---
 
 ### POST /auth/reset_password 修改密码
 
@@ -386,7 +387,8 @@ ___
   enrollForm: json;
 }
 ```
-备注：enrollForm的格式为`[{"label":str,"description":str,"formType":str,"options":[str]}]`
+
+备注：enrollForm 的格式为`[{"label":str,"description":str,"formType":str,"options":[str]}]`
 
 ---
 
@@ -406,9 +408,10 @@ ___
 ```
 
 返回数据:
+
 ```javascript
 {
-  id: int // group id
+  id: int; // group id
 }
 ```
 
@@ -454,6 +457,25 @@ ___
 ```
 
 返回数据: 无
+
+---
+
+### GET /api/contests/<id\>/groups_detail: 获得一个比赛所有队伍的填写表单
+
+权限要求: 已登录
+
+传入参数：无
+
+返回数据:
+
+```javascript
+[
+  {
+    name: str,
+    info: obj
+  }
+];
+```
 
 ---
 
@@ -624,7 +646,7 @@ ___
 }
 ```
 
-___
+---
 
 ### GET /api/contests/<id\>/submissions: 获得本队在比赛中某阶段的提交
 
@@ -1105,7 +1127,8 @@ ___
   isRead: int, // 0 表示未读,1表示已读
 }
 ```
-（前端直接传int，GET会把int转成字符串, 注意使用时调用一下``int()``）
+
+（前端直接传 int，GET 会把 int 转成字符串, 注意使用时调用一下`int()`）
 返回数据:
 
 ```js
@@ -1124,7 +1147,7 @@ ___
 
 - `letter` 私信, 此时 `content` 为正文的字符串
 - `system` 系统生成的消息, 此时 `content` 为正文的字符串
-- ``reviewer_invitation`` 一条针对评委的邀请信息, 此时 `content` 为一个 json 对象, 组成为
+- `reviewer_invitation` 一条针对评委的邀请信息, 此时 `content` 为一个 json 对象, 组成为
 
 ```javascript
 {
@@ -1328,7 +1351,7 @@ ___
 
 返回数据: 无
 
-___
+---
 
 ### POST /apiv2/contests/<contest-id\>/reviewers/response: 评委回复邀请
 
@@ -1347,7 +1370,7 @@ ___
 
 无论接受还是拒绝, 系统应该给主办方发一条消息
 
-------
+---
 
 ### POST /apiv2/contests/<contest_id\>/reviewers/cancel: 主办方撤销邀请
 

@@ -1302,6 +1302,7 @@ ___
 ```js
 {
   accept: bool,
+  form: json
 }
 ```
 
@@ -1336,6 +1337,7 @@ ___
 ```js
 {
   accept: bool,
+  form: json
 }
 ```
 

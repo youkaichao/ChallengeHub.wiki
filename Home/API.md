@@ -386,6 +386,7 @@ ___
   enrollForm: json;
 }
 ```
+备注：enrollForm的格式为`[{"label":str,"description":str,"formType":str,"options":[str]}]`
 
 ---
 

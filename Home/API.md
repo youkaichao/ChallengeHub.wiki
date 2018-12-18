@@ -934,6 +934,7 @@ ___
   stage: int,
   serious: bool,
   maxconn: int,
+  avoidField: str, // 同校回避的字段，空串表示不进行同校回避
   judges: [
     {
       username: str,

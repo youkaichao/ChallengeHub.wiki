@@ -808,7 +808,13 @@ REQUESTED
 
 权限要求: 是那场比赛的主办方
 
-传入参数: 无
+传入参数: 
+
+```js
+  {
+    all: int
+  }
+```
 
 返回数据:
 
@@ -817,10 +823,13 @@ REQUESTED
   {
     username: str,
     email: str,
-    school: str
+    school: str,
+    accepted: int
   }
 ];
 ```
+
+传入参数``all``为1的时候，会返回主办方邀请了，但是并没有确认回复的评委。``all``为0的时候，只返回主办方邀请了，并且已经同意了的评委。
 
 ---
 
